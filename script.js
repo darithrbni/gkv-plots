@@ -121,7 +121,7 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
     barmode: "group",
     legend: {
       x: 0,
-      y: -0.4,
+      y: -0.35,
       xanchor: "left",
       yanchor: "top",
       orientation: "h"
@@ -131,7 +131,7 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
       type: "buttons",
       direction: "right",
       x: 0.5,
-      y: -0.6,
+      y: -0.55,
       xanchor: "center",
 
       buttons: [
