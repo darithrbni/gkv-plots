@@ -117,14 +117,21 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
   ];
 
   let layout = {
-    title: "Top 10 Genres - Main Story",
+    title: "Top 10 genre berdasarkan penyelesaian Main Story saja",
     barmode: "group",
+    legend: {
+      x: 0,
+      y: -0.4,
+      xanchor: "left",
+      yanchor: "top",
+      orientation: "h"
+    },
 
     updatemenus: [{
       type: "buttons",
       direction: "right",
       x: 0.5,
-      y: -0.5,
+      y: -0.6,
       xanchor: "center",
 
       buttons: [
@@ -135,7 +142,7 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
           method: "update",
           args: [
             { visible: [true, false, false] },
-            { title: "Top 10 Genres - Main Story" }
+            { title: "Top 10 genre berdasarkan penyelesaian Main Story saja" }
           ]
         },
 
@@ -145,7 +152,7 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
           method: "update",
           args: [
             { visible: [false, true, false] },
-            { title: "Top 10 Genres - Main + Sides" }
+            { title: "Top 10 genre berdasarkan penyelesaian Main Story + Side Quests" }
           ]
         },
 
@@ -155,7 +162,7 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
           method: "update",
           args: [
             { visible: [false, false, true] },
-            { title: "Top 10 Genres - Completionist" }
+            { title: "Top 10 genre berdasarkan penyelesaian Complete 100%" }
           ]
         },
 
@@ -166,7 +173,7 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
           args: [
             { visible: [true, true, true] },
             {
-              title: "Comparison of All Playtimes",
+              title: "Perbandingan semua kategori penyelesaian",
               barmode: "group"
             }
           ]
