@@ -1,3 +1,4 @@
+// INI BUAT PARSING DATASET CSV
 Papa.parse("hltb_dataset.csv", {
   download: true,
   header: true,
@@ -17,10 +18,7 @@ Papa.parse("hltb_dataset.csv", {
   }
 });
 
-
-// ======================
-// GROUPING DATA
-// ======================
+// FUNGSI BUAT GROUPING DATA BERDASARKAN GENRE DAN WAKTU
 function groupByGenre(data) {
   let result = {};
 
@@ -56,9 +54,7 @@ function groupByGenre(data) {
 }
 
 
-// ======================
-// GET TOP 10
-// ======================
+// FUNGSI AMBIL TOP 10 DARI DATA
 function getTop10(grouped, key) {
   let arr = Object.keys(grouped).map(g => ({
     genre: g,
@@ -74,13 +70,10 @@ function getTop10(grouped, key) {
   };
 }
 
-
-// ======================
-// PLOT (FIXED APPROACH)
-// ======================
+// FUNGSI MENGGAMBAR PLOT
 function drawPlot(topMain, topExtra, topComp, grouped) {
 
-  // Gunakan GENRE dari MAIN sebagai acuan
+  // Pakai GENRE dari MAIN STORY sebagai acuan top 10
   const genres = topMain.genres;
 
   const mainData = genres.map(g => grouped[g]?.main || 0);
@@ -101,14 +94,16 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
       y: extraData,
       type: 'bar',
       name: 'Main + Sides',
-      visible: false
+      visible: false,
+      marker: { color: '#ff7f0e' }
     },
     {
       x: genres,
       y: compData,
       type: 'bar',
       name: 'Completionist',
-      visible: false
+      visible: false,
+      marker: { color: '#2ca02c' }
     }
   ];
 
