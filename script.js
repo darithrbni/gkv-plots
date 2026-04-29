@@ -74,23 +74,32 @@ function getTop10(grouped, key) {
 function drawPlot(topMain, topExtra, topComp, grouped) {
 
   // Pakai GENRE dari MAIN STORY sebagai acuan top 10
-  const genres = topMain.genres;
+  const genresRaw = topMain.genres;
 
-  const mainData = genres.map(g => grouped[g]?.main || 0);
-  const extraData = genres.map(g => grouped[g]?.extra || 0);
-  const compData = genres.map(g => grouped[g]?.comp || 0);
+  const genresLabel = genresRaw.map(g => {
+    if (g.length > 12) {
+      const words = g.split(" ");
+      const mid = Math.ceil(words.length / 2);
+      return words.slice(0, mid).join(" ") + "<br>" + words.slice(mid).join(" ");
+    }
+    return g;
+  });
+
+  const mainData = genresRaw.map(g => grouped[g]?.main || 0);
+  const extraData = genresRaw.map(g => grouped[g]?.extra || 0);
+  const compData = genresRaw.map(g => grouped[g]?.comp || 0);
 
   // 3 TRACE DARI AWAL
   let data = [
     {
-      x: genres,
+      x: genresLabel,
       y: mainData,
       type: 'bar',
       name: 'Main Story',
       visible: true
     },
     {
-      x: genres,
+      x: genresLabel,
       y: extraData,
       type: 'bar',
       name: 'Main + Sides',
@@ -98,7 +107,7 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
       marker: { color: '#ff7f0e' }
     },
     {
-      x: genres,
+      x: genresLabel,
       y: compData,
       type: 'bar',
       name: 'Completionist',
