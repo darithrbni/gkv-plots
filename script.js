@@ -96,6 +96,9 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
       y: mainData,
       type: 'bar',
       name: 'Main Story',
+      text: [],
+      textposition: "inside",
+      textfont: { color: "white" },
       visible: true
     },
     {
@@ -103,6 +106,9 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
       y: extraData,
       type: 'bar',
       name: 'Main + Sides',
+      text: [],
+      textposition: "inside",
+      textfont: { color: "white" },
       visible: false,
       marker: { color: '#ff7f0e' }
     },
@@ -111,6 +117,9 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
       y: compData,
       type: 'bar',
       name: 'Completionist',
+      text: [],
+      textposition: "inside",
+      textfont: { color: "white" },
       visible: false,
       marker: { color: '#2ca02c' }
     }
@@ -193,4 +202,16 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
   };
 
   Plotly.newPlot("chart", data, layout, { responsive: true });
+  
+  document.getElementById("toggleText").addEventListener("change", function() {
+    const show = this.checked;
+
+    Plotly.restyle("chart", {
+      text: show ? [
+        mainData.map(v => v.toFixed(1)),
+        extraData.map(v => v.toFixed(1)),
+        compData.map(v => v.toFixed(1))
+      ] : [[], [], []]
+    });
+  });
 }
