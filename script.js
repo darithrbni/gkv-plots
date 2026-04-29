@@ -119,9 +119,18 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
   let layout = {
     title: "Top 10 genre berdasarkan penyelesaian Main Story saja",
     barmode: "group",
+
+    xaxis: {
+      tickangle: 0
+    },
+
+    yaxis: {
+      title: "Rata-rata Waktu (Jam)"
+    },
+
     legend: {
       x: 0,
-      y: -0.35,
+      y: -0.2,
       xanchor: "left",
       yanchor: "top",
       orientation: "h"
@@ -131,7 +140,7 @@ function drawPlot(topMain, topExtra, topComp, grouped) {
       type: "buttons",
       direction: "right",
       x: 0.5,
-      y: -0.55,
+      y: -0.4,
       xanchor: "center",
 
       buttons: [
